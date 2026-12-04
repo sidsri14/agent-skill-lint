@@ -36,9 +36,11 @@ Exit code is `1` when anything is found, so it works as a gate.
 ## Use it
 
 ```bash
-npx agent-skill-lint                 # auto-discover in the current directory
-npx agent-skill-lint path/to/SKILL.md other.md
+npx github:sidsri14/agent-skill-lint                # auto-discover in the current directory
+npx github:sidsri14/agent-skill-lint path/to/SKILL.md other.md
 ```
+
+Not on npm yet — run it straight from the repo with `npx github:…`, or clone it and run `node lint.mjs`.
 
 As a GitHub Action:
 
@@ -48,12 +50,14 @@ As a GitHub Action:
     paths: "AGENTS.md .claude/skills/**/SKILL.md"
 ```
 
-As a package:
+As a package (once published):
 
 ```js
 import { lintText } from "agent-skill-lint";
 const findings = lintText(readFileSync("SKILL.md", "utf8"), "SKILL.md");
 ```
+
+Until then, import straight from the checkout: `import { lintText } from "./lint.mjs"`.
 
 ## What it does not do
 
