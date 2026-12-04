@@ -1,0 +1,16 @@
+name: Agent skill lint
+description: Lint agent skill and instruction files for remote execution, credential access, exfiltration endpoints, instruction overrides and hidden Unicode.
+branding:
+  icon: shield
+  color: purple
+inputs:
+  paths:
+    description: Space-separated files to scan. Defaults to auto-discovery.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        node "${{ github.action_path }}/lint.mjs" ${{ inputs.paths }}

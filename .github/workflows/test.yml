@@ -1,0 +1,22 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test
+      # README.md is excluded on purpose: it contains hostile examples, so it
+      # trips the rules. Lint a real instruction file instead.
+      - name: lint a clean file
+        run: node lint.mjs action.yml
+      - name: action runs
+        uses: ./
+        with:
+          paths: action.yml

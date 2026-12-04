@@ -1,0 +1,11 @@
+{
+  "name": "agent-skill-lint",
+  "version": "0.1.0",
+  "description": "Lint agent skill and instruction files (SKILL.md, AGENTS.md, CLAUDE.md, .cursorrules) for remote execution, credential access, exfiltration endpoints, instruction overrides and hidden Unicode.",
+  "type": "module",
+  "bin": { "agent-skill-lint": "./lint.mjs" },
+  "files": ["lint.mjs", "action.yml", "README.md"],
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
